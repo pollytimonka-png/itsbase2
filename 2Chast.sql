@@ -8,7 +8,7 @@ WHERE nom_lab >= 100 AND nom_lab < 200
 -- 2. Выбрать дни недели и номера пар, на которых 106 лаборатория занята.
 SELECT den_ned, nom_par
 FROM rasp
-WHERE nom_lab = 101;
+WHERE nom_lab = 106;
 
 -- 3. Создать таблицу, содержащую данные 2 запроса с указанием данных из таблицы «расписание».
 DROP TABLE IF EXISTS tabli_18;
@@ -19,7 +19,7 @@ SELECT r.nom_gr,
        r.nom_par
 INTO tabli_18
 FROM public.rasp r
-WHERE r.nom_lab = 101;
+WHERE r.nom_lab = 106;
 
 -- 4. Добавить в созданную таблицу расписание для всех лабораторий 1 этажа.
 INSERT INTO tabli_18 (nom_gr, nom_lab, dist, den_ned, nom_par)
