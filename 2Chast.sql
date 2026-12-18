@@ -10,12 +10,16 @@ SELECT den_ned, nom_par
 FROM rasp
 WHERE nom_lab = 101;
 
--- 3. Создать таблицу, содержащую данные 2 запроса с указанием данных из таблицы «Расписание».
+-- 3. Создать таблицу, содержащую данные 2 запроса с указанием данных из таблицы «расписание».
 DROP TABLE IF EXISTS tabli_18;
-SELECT r.*
+SELECT r.nom_gr,
+       r.nom_lab,
+       r.dist,
+       r.den_ned,
+       r.nom_par
 INTO tabli_18
-FROM rasp r
-WHERE r.nom_lab = 106;
+FROM public.rasp r
+WHERE r.nom_lab = 101;
 
 -- 4. Добавить в созданную таблицу расписание для всех лабораторий 1 этажа.
 INSERT INTO tabli_18 (nom_gr, nom_lab, dist, den_ned, nom_par)
