@@ -24,10 +24,17 @@ WHERE r.nom_lab = 106;
 -- 4. Добавить в созданную таблицу расписание для всех лабораторий 1 этажа.
 INSERT INTO tabli_18 (nom_gr, nom_lab, dist, den_ned, nom_par)
 SELECT r.nom_gr, r.nom_lab, r.dist, r.den_ned, r.nom_par
-FROM rasp r
-JOIN "Lab" l ON r.nom_lab = l.nom_lab
+FROM public.rasp r
+JOIN public."Lab" l ON r.nom_lab = l.nom_lab
 WHERE l.nom_lab >= 100 AND l.nom_lab < 200
-  AND r.nom_lab NOT IN (SELECT nom_lab FROM tabli_18 WHERE nom_lab = r.nom_lab); 
+  AND NOT EXISTS (
+      SELECT 1
+      FROM tabli_18 t
+      WHERE t.nom_gr = r.nom_gr
+        AND t.nom_lab = r.nom_lab
+        AND t.den_ned = r.den_ned
+        AND t.nom_par = r.nom_par
+  );
 
 -- 5. В созданной таблице для всех занятий, проводимых на 5 паре, поменять местами 104 и 106 лаборатории.
 UPDATE tabli_18
