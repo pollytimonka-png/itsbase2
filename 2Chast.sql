@@ -3,12 +3,12 @@ SELECT *
 FROM "Lab"
 WHERE nom_lab >= 100 AND nom_lab < 200
   AND nal_obor = true 
-  AND kolv_mest > 20;
+  AND kolv_mest >= 20;
 
 -- 2. Выбрать дни недели и номера пар, на которых 106 лаборатория занята.
 SELECT den_ned, nom_par
 FROM rasp
-WHERE nom_lab = 106;
+WHERE nom_lab = 101;
 
 -- 3. Создать таблицу, содержащую данные 2 запроса с указанием данных из таблицы «Расписание».
 DROP TABLE IF EXISTS tabli_18;
