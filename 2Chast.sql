@@ -6,8 +6,8 @@ WHERE nom_lab >= 100 AND nom_lab < 200
   AND kolv_mest >= 20;
 
 -- 2. Выбрать дни недели и номера пар, на которых 106 лаборатория занята.
-SELECT den_ned, nom_par
-FROM rasp
+SELECT DISTINCT den_ned, nom_par
+FROM public.rasp
 WHERE nom_lab = 106;
 
 -- 3. Создать таблицу, содержащую данные 2 запроса с указанием данных из таблицы «расписание».
